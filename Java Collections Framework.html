@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Java Collections Framework</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="css/style.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.25px;
+      color: #222;
+      background-color: #fff;
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      color: #0b3d91;
+      letter-spacing: 0.5px;
+      margin-top: 40px;
+    }
+
+    p, li {
+      font-size: 20px;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 25px;
+    }
+
+    pre {
+      background-color: #f4f4f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    code {
+      font-size: 17px;
+      background: #eef;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    blockquote {
+      margin: 25px 0;
+      border-left: 4px solid #0077b5;
+      padding-left: 18px;
+      background: #f3f6fa;
+      border-radius: 6px;
+    }
+
+    blockquote p {
+      font-style: italic;
+      color: #333;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      margin: 30px auto;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <article class="single-blog">
+    <h1>Java Collections Framework</h1>
+    <p><em>October 19, 2024</em></p>
+
+    <img src="images/blog/java-collections-banner.png" alt="Java Collections Overview">
+
+    <h3>Giới thiệu</h3>
+    <p>
+      <strong>Java Collections Framework (JCF)</strong> là nền tảng quan trọng trong lập trình Java, 
+      cung cấp các cấu trúc dữ liệu và thuật toán giúp quản lý, lưu trữ, và xử lý tập hợp đối tượng hiệu quả.  
+      Việc hiểu rõ cách hoạt động của <strong>ArrayList</strong>, <strong>LinkedList</strong>, <strong>HashMap</strong> và các collection khác 
+      giúp lập trình viên tối ưu hiệu suất và lựa chọn cấu trúc phù hợp với từng bài toán.
+    </p>
+
+    <h3>1. Tổng quan về Java Collections Framework</h3>
+    <p>
+      JCF là một <strong>kiến trúc thống nhất</strong> cho việc lưu trữ và thao tác trên dữ liệu.  
+      Framework này gồm bốn thành phần chính:
+    </p>
+    <ul>
+      <li><strong>Interfaces</strong>: định nghĩa các kiểu collection như <code>List</code>, <code>Set</code>, <code>Map</code>.</li>
+      <li><strong>Classes</strong>: triển khai các interface (ví dụ: <code>ArrayList</code>, <code>HashSet</code>, <code>HashMap</code>).</li>
+      <li><strong>Algorithms</strong>: các phương thức tiện ích như sắp xếp, tìm kiếm, đảo ngược trong lớp <code>Collections</code>.</li>
+      <li><strong>Iterator</strong>: cơ chế duyệt qua phần tử trong collection một cách nhất quán.</li>
+    </ul>
+
+    <img src="images/blog/java-collection-hierarchy.png" alt="Java Collection Hierarchy">
+
+    <blockquote>
+      <p>“Java Collections Framework – nền tảng vững chắc giúp quản lý dữ liệu hiệu quả và dễ bảo trì.”</p>
+    </blockquote>
+
+    <h3>2. ArrayList – Danh sách động</h3>
+    <p>
+      <code>ArrayList</code> là một <strong>danh sách có kích thước linh hoạt</strong>, cho phép truy cập phần tử nhanh nhờ lưu trữ trong mảng động.
+      Tuy nhiên, việc chèn hoặc xóa phần tử ở giữa danh sách có thể chậm vì phải dịch chuyển dữ liệu.
+    </p>
+    <pre><code class="language-java">import java.util.ArrayList;
+
+public class DemoArrayList {
+    public static void main(String[] args) {
+        ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Alice");
+        names.add("Bob");
+        names.add("Charlie");
+
+        names.remove("Bob");
+        System.out.println("Danh sách: " + names);
+    }
+}</code></pre>
+    <p>
+      👉 Dùng <code>ArrayList</code> khi cần <strong>truy cập ngẫu nhiên nhanh</strong> và ít thao tác chèn/xóa giữa danh sách.
+    </p>
+
+    <img src="images/blog/arraylist-diagram.png" alt="ArrayList Diagram">
+
+    <p>
+      Ban đầu, danh sách có các phần tử <code>[2, 3, 11, 7]</code> và lệnh <code>x = L.find(11)</code> được sử dụng để tìm vị trí của phần tử có giá trị 11. 
+      Sau khi tìm thấy, con trỏ x trỏ đến phần tử này trong danh sách. 
+      Tiếp theo, lệnh <code>L.insert(5, x)</code> sẽ chèn giá trị 5 vào trước vị trí x, tức là trước phần tử 11. Khi đó, các phần tử phía sau phải dịch chuyển sang phải để tạo khoảng trống, 
+      dẫn đến danh sách mới là <code>[2, 5, 3, 11, 7]</code>. 
+      Sau đó, lệnh <code>L.remove(x)</code> được thực hiện để xóa phần tử tại vị trí x, khiến các phần tử phía sau dịch chuyển sang trái nhằm lấp đầy chỗ trống, kết quả danh sách trở lại còn <code>[2, 5, 11, 7]</code>. 
+      Cuối cùng, lệnh <code>x.next()</code> giúp di chuyển con trỏ sang phần tử kế tiếp trong danh sách.
+    </p>
+
+    <p>
+      Qua ví dụ này có thể thấy, ArrayList là một mảng động cho phép truy cập ngẫu nhiên nhanh thông qua chỉ số, nhưng tốn thời gian khi thực hiện các thao tác chèn hoặc xóa giữa danh sách do phải di chuyển các phần tử.
+    </p>
+
+    <h3>3. LinkedList – Danh sách liên kết</h3>
+    <p>
+      <code>LinkedList</code> lưu phần tử theo dạng <strong>nút liên kết (nodes)</strong>, mỗi nút chứa dữ liệu và tham chiếu đến nút tiếp theo (và trước đó).
+      Điều này giúp thao tác chèn, xóa phần tử nhanh, nhưng việc truy cập ngẫu nhiên sẽ chậm hơn so với ArrayList.
+    </p>
+    <pre><code class="language-java">import java.util.LinkedList;
+
+public class DemoLinkedList {
+    public static void main(String[] args) {
+        LinkedList&lt;Integer&gt; numbers = new LinkedList&lt;&gt;();
+        numbers.addFirst(10);
+        numbers.addLast(20);
+        numbers.add(15);
+
+        System.out.println("LinkedList: " + numbers);
+    }
+}</code></pre>
+    <p>
+      👉 Dùng <code>LinkedList</code> khi bạn cần <strong>chèn hoặc xóa phần tử thường xuyên</strong>.
+    </p>
+
+    <h3>4. HashMap – Lưu trữ dữ liệu theo cặp Key–Value</h3>
+    <p>
+      <code>HashMap</code> là cấu trúc dữ liệu dùng <strong>bảng băm (hash table)</strong> để lưu trữ và truy xuất giá trị theo khóa.  
+      Nó cho phép tìm kiếm, chèn và xóa dữ liệu rất nhanh (trung bình O(1)).
+    </p>
+    <pre><code class="language-java">import java.util.HashMap;
+
+public class DemoHashMap {
+    public static void main(String[] args) {
+        HashMap&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+        scores.put("Alice", 95);
+        scores.put("Bob", 88);
+        scores.put("Charlie", 92);
+
+        System.out.println("Điểm của Alice: " + scores.get("Alice"));
+    }
+}</code></pre>
+
+    <img src="images/blog/hashmap-structure.png" alt="HashMap Structure">
+
+    <p>
+      Cơ chế hoạt động của HashMap cho phép quá trình tìm kiếm, thêm hoặc xóa dữ liệu diễn ra rất nhanh, trung bình chỉ mất O(1) thời gian vì không cần duyệt qua toàn bộ danh sách. 
+      Khi có khóa cần tìm, hàm băm sẽ tính toán vị trí lưu trữ và truy xuất trực tiếp giá trị tại đó.
+    </p>
+
+    <h3>5. Các lớp Collection phổ biến khác</h3>
+    <ul>
+      <li><strong>HashSet:</strong> lưu trữ các phần tử duy nhất, không cho phép trùng lặp.</li>
+      <li><strong>TreeSet:</strong> lưu trữ phần tử theo thứ tự tăng dần.</li>
+      <li><strong>PriorityQueue:</strong> hàng đợi ưu tiên với thứ tự dựa trên comparator hoặc giá trị tự nhiên.</li>
+      <li><strong>Vector / Stack:</strong> các lớp cũ tương thích với phiên bản Java trước Collections Framework.</li>
+    </ul>
+
+    <h3>6. Lớp Collections – Thuật toán tiện ích</h3>
+    <pre><code class="language-java">import java.util.*;
+
+public class CollectionsExample {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; list = Arrays.asList(3, 5, 1, 4, 2);
+
+        Collections.sort(list);
+        System.out.println("Sau khi sắp xếp: " + list);
+
+        Collections.reverse(list);
+        System.out.println("Đảo ngược: " + list);
+
+        int max = Collections.max(list);
+        System.out.println("Phần tử lớn nhất: " + max);
+    }
+}</code></pre>
+
+    <blockquote>
+      <p>“Collections Framework không chỉ lưu trữ dữ liệu – nó giúp bạn thao tác, sắp xếp và tổ chức dữ liệu dễ dàng hơn bao giờ hết.”</p>
+    </blockquote>
+
+    <h3>7. Tổng kết</h3>
+    <p>
+      Java Collections Framework là một phần không thể thiếu trong lập trình Java hiện đại.  
+      Biết chọn đúng cấu trúc dữ liệu giúp chương trình <strong>chạy nhanh hơn, tiêu tốn ít bộ nhớ hơn</strong> và dễ mở rộng hơn.  
+      <br><br>
+      👉 Hãy luyện tập bằng cách thử thay thế <code>ArrayList</code> bằng <code>LinkedList</code> hoặc dùng <code>HashMap</code> để ánh xạ dữ liệu – 
+      bạn sẽ hiểu sâu hơn về sức mạnh thật sự của Collections Framework.
+    </p>
+
+    <blockquote>
+      <p>“Hiểu và sử dụng đúng Collection là một trong những kỹ năng quan trọng nhất của lập trình viên Java.”</p>
+    </blockquote>
+  </article>
+</body>
+</html>

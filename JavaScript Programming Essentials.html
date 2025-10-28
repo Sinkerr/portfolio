@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <title>JavaScript Programming Essentials</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Font và Style cơ bản -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.25px;
+      color: #222;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .blog-single {
+      padding: 60px 0;
+    }
+
+    .container {
+      width: 85%;
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    h3, h4 {
+      font-weight: 700;
+      color: #0b3d91;
+      margin-top: 32px;
+    }
+
+    p, li {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    strong, b {
+      font-weight: 600;
+      color: #111;
+    }
+
+    a {
+      color: #0077b5;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: #005b8c;
+    }
+
+    blockquote p {
+      font-style: italic;
+      color: #333;
+      background: #f3f6fa;
+      border-left: 4px solid #0077b5;
+      padding: 12px 18px;
+      border-radius: 6px;
+    }
+
+    pre {
+      background-color: #f4f4f9;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 16px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    pre code {
+      font-size: 16px;
+    }
+
+    ul {
+      margin-left: 20px;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #003366;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      text-align: center;
+      color: #666;
+      list-style: none;
+      padding: 0;
+      margin-bottom: 40px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <section class="blog-single">
+    <div class="container">
+      <article class="single-blog">
+        <p class="title">JavaScript Programming Essentials</p>
+        <ul class="meta">
+          <li>October 19, 2024</li>
+        </ul>
+
+        <img src="images/blog/bl11.png" alt="banner">
+
+        <h3>Vì sao nên học JavaScript?</h3>
+        <p>
+          JavaScript (JS) là “ngôn ngữ của web” – thứ khiến các trang web trở nên sống động, 
+          biến những đoạn HTML tĩnh và CSS đơn giản thành những trải nghiệm tương tác: 
+          nút bấm phản hồi, biểu mẫu thông minh, hiệu ứng chuyển động mượt mà, hay 
+          thậm chí là các ứng dụng web đầy đủ chức năng như Gmail hoặc Facebook.
+          <br><br>
+          Với JavaScript, bạn có thể làm được cả <strong>front-end</strong> (giao diện người dùng) 
+          lẫn <strong>back-end</strong> (máy chủ qua Node.js), tạo nên những ứng dụng thực sự hoàn chỉnh. 
+          Điểm đặc biệt của JS là bạn <strong>thấy kết quả ngay lập tức</strong> – chỉ cần lưu, làm mới, 
+          và thay đổi xuất hiện ngay.
+        </p>
+
+        <h3>Các khái niệm cốt lõi</h3>
+        <h4>Biến (Variables)</h4>
+        <p>
+          Biến là “hộp chứa giá trị”. JavaScript cung cấp ba cách khai báo:
+          <br><br>
+          <strong>const</strong> – Dùng cho giá trị cố định, không bị thay đổi.<br>
+          <strong>let</strong> – Dùng khi cần thay đổi giá trị.<br>
+          <strong>var</strong> – Cách cũ, có phạm vi theo hàm. Hạn chế sử dụng trong code mới.
+        </p>
+        <img src="images/blog/bl1.png" alt="minh họa biến trong JavaScript">
+
+        <h4>Kiểu dữ liệu (Data Types)</h4>
+        <p>
+          JavaScript có hai nhóm chính:
+          <br><br>
+          1️⃣ <strong>Kiểu nguyên thủy (Primitive types):</strong> Number, String, Boolean, Null, Undefined, Symbol.<br>
+          2️⃣ <strong>Kiểu tham chiếu (Reference types):</strong> Object, Array, Function.
+        </p>
+        <img src="images/blog/bl1a.png" alt="minh họa kiểu dữ liệu JS">
+        <blockquote>
+          <p>
+            ⚠️ JS là ngôn ngữ “dynamically typed” — nghĩa là một biến có thể thay đổi kiểu giá trị trong lúc chạy. 
+            Và nhớ nhé, <code>typeof null</code> trả về "object" — lỗi lịch sử nhỏ nhưng nổi tiếng.
+          </p>
+        </blockquote>
+
+        <h3>Hàm (Functions)</h3>
+        <p>
+          Hàm giúp bạn gom nhóm các đoạn mã có cùng mục đích, giúp code dễ đọc và tái sử dụng.
+          Dưới đây là ba kiểu hàm phổ biến:
+        </p>
+        <p><strong>1. Function Declaration:</strong> Cách khai báo truyền thống.</p>
+        <img src="images/blog/bl1b.png" alt="function declaration example">
+
+        <p><strong>2. Function Expression:</strong> Gán một hàm vào biến – linh hoạt khi viết hàm ẩn danh.</p>
+        <img src="images/blog/bl1c.png" alt="function expression example">
+
+        <p><strong>3. Arrow Function:</strong> Cú pháp ngắn gọn, dùng nhiều trong ES6.</p>
+        <img src="images/blog/bl1d.png" alt="arrow function example">
+
+        <p>
+          Arrow function cực kỳ tiện khi viết callback, 
+          nhưng hãy nhớ: nó <strong>không có từ khóa this riêng</strong>.
+        </p>
+
+        <h3>DOM & Sự kiện – làm trang web sống động</h3>
+        <p>
+          DOM (Document Object Model) là cách JavaScript “nhìn thấy” trang HTML của bạn. 
+          Nhờ DOM, JS có thể đọc nội dung, thay đổi phần tử, phản hồi thao tác người dùng, 
+          và tạo trải nghiệm tương tác.
+        </p>
+
+        <h4>Lắng nghe sự kiện</h4>
+        <pre><code class="language-js">const btn = document.querySelector('#myBtn');
+btn.addEventListener('click', () => {
+  alert('Bạn vừa bấm nút!');
+});</code></pre>
+
+        <h3>Ví dụ nhỏ – “Xin chào từ JavaScript”</h3>
+        <pre><code class="language-js">const btn = document.querySelector('#runBtn');
+const output = document.querySelector('#output');
+btn.addEventListener('click', () => {
+  const name = prompt('Nhập tên của bạn:') || 'bạn';
+  output.textContent = `Xin chào, ${name}! Chúc bạn học JS vui vẻ 🎉`;
+});</code></pre>
+
+        <h3>Lộ trình luyện tập</h3>
+        <ul>
+          <li><strong>2–3 tuần đầu:</strong> biến, kiểu dữ liệu, vòng lặp, hàm, mảng, đối tượng.</li>
+          <li><strong>1–2 tuần tiếp:</strong> DOM, sự kiện, thao tác giao diện.</li>
+          <li><strong>2 tuần:</strong> ES6+, modules, arrow functions, template strings.</li>
+          <li><strong>2 tuần sau:</strong> Async/Await, fetch API, xử lý lỗi.</li>
+        </ul>
+        <p>
+          Hãy luyện tập qua các mini project như: to-do list, quiz app, đồng hồ kỹ thuật số, hay trò chơi đoán số.  
+          Càng làm nhiều, bạn càng “ngấm” JavaScript tự nhiên hơn.
+        </p>
+      </article>
+    </div>
+  </section>
+</body>
+</html>
